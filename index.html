@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>房树人测试 | 心理投射分析</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        accent: '#8B5CF6',
+                        neutral: '#F3F4F6',
+                        dark: '#1F2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .transition-transform-opacity {
+                transition-property: transform, opacity;
+            }
+            .canvas-shadow {
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full bg-white/90 backdrop-blur-sm z-50 transition-all duration-300 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-paint-brush text-primary text-2xl"></i>
+                <span class="text-xl font-bold text-dark">房树人测试</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#intro" class="text-gray-600 hover:text-primary transition-colors">测试介绍</a>
+                <a href="#test" class="text-gray-600 hover:text-primary transition-colors">开始测试</a>
+                <a href="#analysis" class="text-gray-600 hover:text-primary transition-colors">分析结果</a>
+                <a href="#faq" class="text-gray-600 hover:text-primary transition-colors">常见问题</a>
+            </div>
+            <button class="md:hidden text-gray-600 focus:outline-none" id="menu-toggle">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#intro" class="py-2 text-gray-600 hover:text-primary transition-colors">测试介绍</a>
+                <a href="#test" class="py-2 text-gray-600 hover:text-primary transition-colors">开始测试</a>
+                <a href="#analysis" class="py-2 text-gray-600 hover:text-primary transition-colors">分析结果</a>
+                <a href="#faq" class="py-2 text-gray-600 hover:text-primary transition-colors">常见问题</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <header class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-blue-50 to-indigo-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-dark leading-tight text-shadow mb-4">
+                        房树人测试<br>
+                        <span class="text-primary">探索你的内心世界</span>
+                    </h1>
+                    <p class="text-gray-600 text-lg mb-8 max-w-lg">
+                        房树人测试（HTP）是一种经典的心理投射测验，通过分析你所画的房子、树和人，揭示你的性格特质、情感状态和潜在心理。
+                    </p>
+                    <a href="#test" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
+                        开始测试 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <div class="relative z-10 bg-white p-4 rounded-xl shadow-2xl transform rotate-2 transition-transform hover:rotate-0 duration-500">
+                        <img src="https://picsum.photos/id/1040/600/400" alt="房树人测试示例图" class="rounded-lg w-full h-auto">
+                    </div>
+                    <div class="absolute top-10 -right-5 w-full h-full bg-accent/20 rounded-xl -z-10 transform -rotate-3"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 测试介绍 -->
+    <section id="intro" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">什么是房树人测试？</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-neutral rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-home text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">房子</h3>
+                    <p class="text-gray-600">
+                        房子象征着你的家庭观念和安全感。房屋的大小、类型、门窗状态等细节，都能反映你对家庭的感受和态度。
+                    </p>
+                </div>
+
+                <div class="bg-neutral rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 bg-secondary/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-tree text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">树</h3>
+                    <p class="text-gray-600">
+                        树代表着你的成长历程和生命力。树干、树枝、树叶的状态，能揭示你的成长经历、生命力和对未来的展望。
+                    </p>
+                </div>
+
+                <div class="bg-neutral rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 bg-accent/10 rounded-full flex items-center justify-center mb-5">
+                        <i class="fa fa-user text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">人</h3>
+                    <p class="text-gray-600">
+                        人象征着你的自我形象和人际关系。人物的姿态、表情、细节描绘，能反映你的自我评价和与他人的相处模式。
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-16 bg-gradient-to-r from-primary/5 to-accent/5 rounded-2xl p-8 md:p-10">
+                <h3 class="text-2xl font-bold mb-6 text-dark">测试的起源与意义</h3>
+                <p class="text-gray-600 mb-4">
+                    房树人测试由心理学家约翰·巴克（John Buck）于1948年提出，后经临床心理学家罗伯特·伯恩斯（Robert Burns）改进。
+                    作为一种投射测验，它能够绕过人们的心理防御机制，揭示潜意识中的情感和冲突。
+                </p>
+                <p class="text-gray-600">
+                    测试过程简单：在一张纸上画出房子、树和人，不需要绘画技巧，只需凭直觉完成。分析时会考虑绘画的位置、大小、细节、比例等多个维度，
+                    从而提供对绘画者心理状态的深入洞察。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 测试区域 -->
+    <section id="test" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">开始你的房树人测试</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto mb-6">
+                    请在下方画布上画出房子、树和人。不需要专业绘画技巧，凭直觉自由创作即可。
+                </p>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="p-6 border-b border-gray-100 bg-gray-50">
+                    <h3 class="text-xl font-semibold">绘画区域</h3>
+                    <p class="text-gray-500 text-sm">请在此处绘制房子、树和人</p>
+                </div>
+
+                <div class="p-6 md:p-8">
+                    <div class="flex flex-col lg:flex-row gap-8">
+                        <!-- 画布区域 -->
+                        <div class="lg:w-2/3">
+                            <div class="relative canvas-shadow rounded-lg overflow-hidden bg-white border-2 border-gray-200">
+                                <canvas id="drawingCanvas" class="w-full" height="500"></canvas>
+                                <!-- 画布提示 -->
+                                <div id="canvasHint" class="absolute inset-0 bg-gray-50/80 flex flex-col items-center justify-center pointer-events-none">
+                                    <i class="fa fa-paint-brush text-gray-400 text-4xl mb-4"></i>
+                                    <p class="text-gray-500">点击并拖动开始绘画</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 工具和说明 -->
+                        <div class="lg:w-1/3">
+                            <div class="bg-neutral rounded-xl p-6 h-full">
+                                <h4 class="font-semibold text-lg mb-4">绘画工具</h4>
+                                
+                                <div class="space-y-4 mb-6">
+                                    <!-- 颜色选择 -->
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">画笔颜色</label>
+                                        <div class="flex space-x-2">
+                                            <button class="w-8 h-8 rounded-full bg-black border-2 border-transparent color-btn active" data-color="#000000"></button>
+                                            <button class="w-8 h-8 rounded-full bg-primary border-2 border-transparent color-btn" data-color="#3B82F6"></button>
+                                            <button class="w-8 h-8 rounded-full bg-secondary border-2 border-transparent color-btn" data-color="#10B981"></button>
+                                            <button class="w-8 h-8 rounded-full bg-accent border-2 border-transparent color-btn" data-color="#8B5CF6"></button>
+                                            <button class="w-8 h-8 rounded-full bg-red-500 border-2 border-transparent color-btn" data-color="#EF4444"></button>
+                                        </div>
+                                    </div>
+
+                                    <!-- 画笔粗细 -->
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">画笔粗细</label>
+                                        <input type="range" id="brushSize" min="1" max="10" value="3" 
+                                            class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary">
+                                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                            <span>细</span>
+                                            <span>粗</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- 工具按钮 -->
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <button id="clearCanvas" class="flex items-center justify-center space-x-2 px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg transition-colors">
+                                            <i class="fa fa-eraser"></i>
+                                            <span>清除画布</span>
+                                        </button>
+                                        <button id="saveDrawing" class="flex items-center justify-center space-x-2 px-4 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg transition-colors">
+                                            <i class="fa fa-download"></i>
+                                            <span>保存画作</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <hr class="my-6 border-gray-200">
+
+                                <!-- 测试说明 -->
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-4">绘画说明</h4>
+                                    <ul class="space-y-3 text-gray-600 text-sm">
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                            <span>在同一张纸上画出房子、树和人</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                            <span>可以画任何风格，不需要专业技巧</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                            <span>凭直觉绘制，不需要过度思考</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check-circle text-secondary mt-1 mr-2"></i>
+                                            <span>完成后点击下方按钮获取分析</span>
+                                        </li>
+                                    </ul>
+
+                                    <button id="analyzeBtn" class="w-full mt-6 bg-accent hover:bg-accent/90 text-white font-medium py-3 rounded-lg shadow hover:shadow-md transition-all transform hover:-translate-y-0.5">
+                                        获取分析结果
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分析结果区域 -->
+    <section id="analysis" class="py-16 bg-white hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">你的房树人分析结果</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto mb-6">
+                    以下分析基于你所绘制的房、树、人特征，提供心理状态的参考解读。
+                </p>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="bg-neutral rounded-2xl p-6 md:p-8 mb-8">
+                <div class="flex items-center mb-6">
+                    <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                        <i class="fa fa-info text-primary"></i>
+                    </div>
+                    <p class="text-gray-600">
+                        <strong>注意：</strong> 本分析仅供参考，不能替代专业心理诊断。如有需要，请咨询专业心理医生。
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-10">
+                <!-- 房子分析 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="bg-primary/10 p-5">
+                        <h3 class="text-xl font-semibold flex items-center">
+                            <i class="fa fa-home text-primary mr-2"></i> 房子分析
+                        </h3>
+                    </div>
+                    <div class="p-5">
+                        <div id="houseAnalysis" class="text-gray-600">
+                            <p class="italic text-gray-400">完成绘画后将显示分析结果</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 树分析 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="bg-secondary/10 p-5">
+                        <h3 class="text-xl font-semibold flex items-center">
+                            <i class="fa fa-tree text-secondary mr-2"></i> 树分析
+                        </h3>
+                    </div>
+                    <div class="p-5">
+                        <div id="treeAnalysis" class="text-gray-600">
+                            <p class="italic text-gray-400">完成绘画后将显示分析结果</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 人分析 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="bg-accent/10 p-5">
+                        <h3 class="text-xl font-semibold flex items-center">
+                            <i class="fa fa-user text-accent mr-2"></i> 人分析
+                        </h3>
+                    </div>
+                    <div class="p-5">
+                        <div id="personAnalysis" class="text-gray-600">
+                            <p class="italic text-gray-400">完成绘画后将显示分析结果</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 综合分析 -->
+            <div class="bg-white rounded-xl shadow-md p-6 md:p-8">
+                <h3 class="text-xl font-semibold mb-5 flex items-center">
+                    <i class="fa fa-line-chart text-dark mr-2"></i> 综合分析
+                </h3>
+                <div id="comprehensiveAnalysis" class="text-gray-600">
+                    <p class="italic text-gray-400">完成绘画后将显示综合分析结果</p>
+                </div>
+            </div>
+
+            <div class="mt-10 text-center">
+                <button id="restartTest" class="inline-flex items-center space-x-2 px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium rounded-lg transition-colors">
+                    <i class="fa fa-refresh"></i>
+                    <span>重新测试</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 常见问题 -->
+    <section id="faq" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">常见问题</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="space-y-4">
+                    <!-- FAQ 项 -->
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                        <button class="faq-toggle w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none">
+                            <span class="font-medium text-gray-800">房树人测试真的能反映我的内心吗？</span>
+                            <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4">
+                            <p class="text-gray-600">
+                                房树人测试作为一种投射测验，通过分析绘画中的象征元素来探索潜意识。它不能提供绝对的心理诊断，但可以作为了解个人情感、认知模式和人际关系的参考工具。专业的解释需要结合测试者的背景和其他信息。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                        <button class="faq-toggle w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none">
+                            <span class="font-medium text-gray-800">我没有绘画基础，会影响测试结果吗？</span>
+                            <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4">
+                            <p class="text-gray-600">
+                                完全不会。房树人测试关注的是绘画的内容、位置、比例等特征，而不是绘画技巧。没有绘画基础的人往往能更自然地表达内心想法，不受绘画规则的束缚。只需按照自己的直觉和想法绘制即可。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                        <button class="faq-toggle w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none">
+                            <span class="font-medium text-gray-800">我需要在画中添加很多细节吗？</span>
+                            <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4">
+                            <p class="text-gray-600">
+                                不需要刻意添加细节。绘画的详细程度本身就是分析的一部分，反映了你表达自我的方式和对环境的关注程度。无论是简单还是复杂的绘画，都有其独特的解读价值。重要的是自然地表达，而不是刻意迎合某种标准。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                        <button class="faq-toggle w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none">
+                            <span class="font-medium text-gray-800">测试结果可以作为心理诊断的依据吗？</span>
+                            <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4">
+                            <p class="text-gray-600">
+                                不能。房树人测试的结果只能作为心理评估的参考之一，不能单独作为诊断依据。专业的心理诊断需要由合格的心理医生或心理咨询师结合多种评估方法和临床观察来进行。如果您有严重的心理困扰，建议寻求专业帮助。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                        <button class="faq-toggle w-full text-left px-6 py-4 flex justify-between items-center focus:outline-none">
+                            <span class="font-medium text-gray-800">可以多次进行测试吗？结果会不同吗？</span>
+                            <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4">
+                            <p class="text-gray-600">
+                                可以多次测试。人的心理状态是动态变化的，不同时期的绘画可能反映不同的心理状态和关注点。多次测试的结果对比，可以帮助你了解自己的心理变化过程。但建议不要过于频繁地进行测试，给心理状态一个自然呈现的空间。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fa fa-paint-brush text-primary text-2xl"></i>
+                        <span class="text-xl font-bold">房树人测试</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        探索内心世界的窗口，通过绘画了解真实的自己。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-wechat text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-qq text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#intro" class="text-gray-400 hover:text-white transition-colors">测试介绍</a></li>
+                        <li><a href="#test" class="text-gray-400 hover:text-white transition-colors">开始测试</a></li>
+                        <li><a href="#faq" class="text-gray-400 hover:text-white transition-colors">常见问题</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">免责声明</h4>
+                    <p class="text-gray-400">
+                        本网站提供的测试和分析仅供参考，不能替代专业心理诊断。如有心理困扰，请咨询专业心理医生或心理咨询师。
+                    </p>
+                </div>
+            </div>
+
+            <hr class="border-gray-800 mb-6">
+
+            <div class="text-center text-gray-500 text-sm">
+                <p>© 2023 房树人测试. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-6 right-6 w-12 h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-primary/90">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('py-2', 'shadow');
+                navbar.classList.remove('py-3');
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2', 'shadow');
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 关闭移动菜单
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // 回到顶部
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // FAQ 折叠效果
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // 绘画功能
+        const canvas = document.getElementById('drawingCanvas');
+        const ctx = canvas.getContext('2d');
+        const canvasHint = document.getElementById('canvasHint');
+        const clearCanvasBtn = document.getElementById('clearCanvas');
+        const saveDrawingBtn = document.getElementById('saveDrawing');
+        const brushSize = document.getElementById('brushSize');
+        const colorBtns = document.querySelectorAll('.color-btn');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const restartTestBtn = document.getElementById('restartTest');
+        const analysisSection = document.getElementById('analysis');
+
+        // 设置画布尺寸
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth;
+        }
+
+        // 初始化时调整一次画布大小
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // 绘画状态变量
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+        let currentColor = '#000000';
+        let currentSize = 3;
+
+        // 绘画函数
+        function draw(e) {
+            if (!isDrawing) return;
+            
+            // 隐藏提示
+            if (!canvasHint.classList.contains('hidden')) {
+                canvasHint.classList.add('hidden');
+            }
+            
+            ctx.strokeStyle = currentColor;
+            ctx.lineWidth = currentSize;
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(e.offsetX, e.offsetY);
+            ctx.stroke();
+            
+            [lastX, lastY] = [e.offsetX, e.offsetY];
+        }
+
+        // 事件监听
+        canvas.addEventListener('mousedown', (e) => {
+            isDrawing = true;
+            [lastX, lastY] = [e.offsetX, e.offsetY];
+        });
+
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', () => isDrawing = false);
+        canvas.addEventListener('mouseout', () => isDrawing = false);
+
+        // 触摸屏支持
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const rect = canvas.getBoundingClientRect();
+            const x = touch.clientX - rect.left;
+            const y = touch.clientY - rect.top;
+            
+            isDrawing = true;
+            [lastX, lastY] = [x, y];
+        });
+
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            if (!isDrawing) return;
+            
+            const touch = e.touches[0];
+            const rect = canvas.getBoundingClientRect();
+            const x = touch.clientX - rect.left;
+            const y = touch.clientY - rect.top;
+            
+            ctx.strokeStyle = currentColor;
+            ctx.lineWidth = currentSize;
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            
+            [lastX, lastY] = [x, y];
+        });
+
+        canvas.addEventListener('touchend', () => isDrawing = false);
+
+        // 清除画布
+        clearCanvasBtn.addEventListener('click', () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            canvasHint.classList.remove('hidden');
+            
+            // 重置分析结果
+            document.getElementById('houseAnalysis').innerHTML = '<p class="italic text-gray-400">完成绘画后将显示分析结果</p>';
+            document.getElementById('treeAnalysis').innerHTML = '<p class="italic text-gray-400">完成绘画后将显示分析结果</p>';
+            document.getElementById('personAnalysis').innerHTML = '<p class="italic text-gray-400">完成绘画后将显示分析结果</p>';
+            document.getElementById('comprehensiveAnalysis').innerHTML = '<p class="italic text-gray-400">完成绘画后将显示综合分析结果</p>';
+            
+            // 隐藏分析区域
+            analysisSection.classList.add('hidden');
+        });
+
+        // 保存画作
+        saveDrawingBtn.addEventListener('click', () => {
+            if (canvasHint.classList.contains('hidden')) {
+                const link = document.createElement('a');
+                link.download = '房树人测试画作.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            } else {
+                alert('请先完成绘画再保存');
+            }
+        });
+
+        // 画笔大小
+        brushSize.addEventListener('input', (e) => {
+            currentSize = e.target.value;
+        });
+
+        // 颜色选择
+        colorBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 移除所有按钮的活跃状态
+                colorBtns.forEach(b => b.classList.remove('border-primary', 'active'));
+                // 添加当前按钮的活跃状态
+                btn.classList.add('border-primary', 'active');
+                // 设置当前颜色
+                currentColor = btn.getAttribute('data-color');
+            });
+        });
+
+        // 生成分析结果（模拟）
+        function generateAnalysis() {
+            // 模拟分析结果 - 在实际应用中，这里会有更复杂的分析逻辑
+            const houseAnalyses = [
+                "你画的房子结构完整，表明你对家庭有较强的归属感和安全感。门窗清晰可见，显示你性格开放，乐于与人沟通。屋顶的细节丰富，暗示你对生活有较高的期望和追求。",
+                "你的房子画在画面中间位置，表明你对家庭较为重视。房子没有明显的门窗，可能暗示你在人际交往中较为内敛，不轻易向他人敞开内心。整体线条流畅，显示你情绪稳定。",
+                "你画的房子较大，占据画面较多空间，表明家庭在你生活中占据重要地位。房子有烟囱且冒烟，象征着温暖的家庭氛围。墙壁线条坚固，显示你有较强的心理防御机制。"
+            ];
+            
+            const treeAnalyses = [
+                "你的树根深叶茂，显示你有较强的生命力和良好的成长基础。树干粗壮，表明你性格坚韧，能够承受生活中的压力。树枝向四周伸展，显示你乐于探索新事物，有广泛的兴趣爱好。",
+                "你画的树有明显的年轮或疤痕，暗示你经历过一些人生挫折，但已经逐渐克服。树叶稀疏，可能表示你近期精力不足或情绪有些低落。树干弯曲，显示你性格灵活，能够适应环境变化。",
+                "你的树画得很高，显示你有远大的理想和抱负。树冠呈圆形，表明你性格温和，善于与人相处。树根部分清晰可见，暗示你重视根基和传统，有较强的家庭观念。"
+            ];
+            
+            const personAnalyses = [
+                "你画的人物正面朝向，显示你性格开朗，乐于与人交往。人物有丰富的表情，表明你情感丰富，善于表达自己的情绪。人物姿态自然放松，显示你目前心态平和，压力较小。",
+                "你画的人物侧面站立，表明你有较强的自我保护意识。人物没有明显的面部特征，可能暗示你在人际交往中有所保留，不轻易展示真实的自己。人物双手自然下垂，显示你性格较为随和。",
+                "你画的人物较大，占据画面显著位置，表明你自我意识较强，有较高的自信心。人物有明确的动作，显示你是一个行动力强的人。人物穿着整齐，暗示你注重外表和他人对你的印象。"
+            ];
+            
+            const comprehensiveAnalyses = [
+                "综合来看，你的画作显示你是一个性格开朗、心态积极的人。你重视家庭，有较强的归属感，同时也有自己的理想和追求。在人际交往中，你既保持开放的态度，又有适当的自我保护意识。整体心理状态健康稳定，有较好的适应能力。",
+                "从你的画作可以看出，你是一个内敛而坚韧的人。你对家庭有深厚的感情，但不轻易向他人展示内心世界。你经历过一些人生挑战，但已经培养出较强的抗压能力。目前可能有些情绪低落，但整体心理状态仍在健康范围内。建议适当增加社交活动，释放内心压力。",
+                "你的画作反映出你是一个有明确目标和较强自信心的人。你重视传统和根基，同时也具备探索精神。在人际交往中，你既注重自我形象，也能与他人保持良好关系。你有较强的自我保护意识，但有时可能显得有些保守。整体来看，你的心理状态良好，有较强的适应能力和目标感。"
+            ];
+            
+            // 随机选择一个分析结果
+            const randomIndex = Math.floor(Math.random() * 3);
+            
+            // 显示分析结果
+            document.getElementById('houseAnalysis').textContent = houseAnalyses[randomIndex];
+            document.getElementById('treeAnalysis').textContent = treeAnalyses[randomIndex];
+            document.getElementById('personAnalysis').textContent = personAnalyses[randomIndex];
+            document.getElementById('comprehensiveAnalysis').textContent = comprehensiveAnalyses[randomIndex];
+            
+            // 显示分析区域并滚动到该区域
+            analysisSection.classList.remove('hidden');
+            analysisSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // 分析按钮点击事件
+        analyzeBtn.addEventListener('click', () => {
+            if (canvasHint.classList.contains('hidden')) {
+                // 显示加载状态
+                analyzeBtn.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i> 分析中...';
+                analyzeBtn.disabled = true;
+                
+                // 模拟分析过程
+                setTimeout(() => {
+                    generateAnalysis();
+                    analyzeBtn.innerHTML = '获取分析结果';
+                    analyzeBtn.disabled = false;
+                }, 1500);
+            } else {
+                alert('请先完成绘画再进行分析');
+            }
+        });
+
+        // 重新测试按钮
+        restartTestBtn.addEventListener('click', () => {
+            // 清除画布
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            canvasHint.classList.remove('hidden');
+            
+            // 隐藏分析区域
+            analysisSection.classList.add('hidden');
+            
+            // 滚动到绘画区域
+            document.getElementById('test').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    </script>
+</body>
+</html>
